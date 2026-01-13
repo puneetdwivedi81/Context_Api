@@ -1,30 +1,21 @@
-import React, { useState } from "react";
-import { useBalance } from "../Context/BalanceContext";
+import { useState, useContext } from "react";
+import BalanceContext from "../Context/BalanceContext";
+
+
+
+
 
 function Herosection() {
-  const { Balance, setBalance } = useBalance();
+ const { balance } = useContext(BalanceContext);
+  const { depositFun, withdrawFun } = useContext(BalanceContext);
   const [Money, setMoney] = useState(" ");
 
-  function Deposit(rs) {
-    // let Balance = Balance+rs;
-    setBalance(Balance + Number(rs));
-    setMoney("");
-  }
-
-  function withdraw(rs) {
-    if (rs <= Balance) {
-      setBalance(Balance - Number(rs));
-      setMoney(" ");
-    } else {
-      alert("Insufficient amount");
-    }
-  }
 
   return (
     <>
       <div className="">
         <h1 className="text-center text-3xl font-bold text-green-600 mt-10">
-          Diposit/withdraw Money {Balance}
+        Deposit / Withdraw Money: {balance}
         </h1>
         <div className="max-w-lg mt-10 mx-auto flex justify-center items-center my-10">
           <input
@@ -43,7 +34,7 @@ function Herosection() {
             type="button"
             className="text-white bg-gradient-to-r from-green-400 via-green-500 to-green-600 hover:bg-gradient-to-br shadow-lg shadow-green-500/50 dark:shadow-lg dark:shadow-green-800/80 font-medium rounded-lg text-sm px-5 py-2.5 text-center me-2 mb-2 outline-none"
             onClick={() => {
-              Deposit(Money);
+              depositFun(Money);
             }}
           >
             Deposit
@@ -52,7 +43,7 @@ function Herosection() {
             type="button"
             className="text-white bg-gradient-to-r from-green-400 via-green-500 to-green-600 hover:bg-gradient-to-br shadow-lg shadow-green-500/50 dark:shadow-lg dark:shadow-green-800/80 font-medium rounded-lg text-sm px-5 py-2.5 text-center me-2 mb-2 outline-none"
             onClick={() => {
-              withdraw(Money);
+             withdrawFun(Money);
             }}
           >
             Withdraw
